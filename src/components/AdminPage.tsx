@@ -117,6 +117,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   // Settings Form State
   const [settingsForm, setSettingsForm] = useState<SiteSettings | null>(null);
   const [savingSettings, setSavingSettings] = useState(false);
+  const [uploadingQrCount, setUploadingQrCount] = useState(0);
   const qqQrInputRef = useRef<HTMLInputElement | null>(null);
   const qrInputRef = useRef<HTMLInputElement | null>(null);
   const productImgInputRef = useRef<HTMLInputElement | null>(null);
@@ -448,20 +449,22 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     e: React.ChangeEvent<HTMLInputElement>,
   ) => {
     const file = e.target.files?.[0];
-    if (!file || !settingsForm) return;
+    if (!file) return;
+    setUploadingQrCount((c) => c + 1);
     try {
       const { uploadAdminImage } = await import("../lib/api");
       const { url } = await uploadAdminImage(file);
       if (target === "qq") {
-        setSettingsForm({ ...settingsForm, contact_qq_qr_url: url });
+        setSettingsForm((prev) => (prev ? { ...prev, contact_qq_qr_url: url } : prev));
         showToast("ok", lang === "zh" ? "QQ 二维码已上传，请点击保存设置" : "QQ QR uploaded, click Save");
       } else {
-        setSettingsForm({ ...settingsForm, contact_qr_url: url });
+        setSettingsForm((prev) => (prev ? { ...prev, contact_qr_url: url } : prev));
         showToast("ok", lang === "zh" ? "微信二维码已上传，请点击保存设置" : "WeChat QR uploaded, click Save");
       }
     } catch (err) {
       showToast("err", err instanceof Error ? err.message : "Upload failed");
     } finally {
+      setUploadingQrCount((c) => Math.max(0, c - 1));
       if (target === "qq" && qqQrInputRef.current) qqQrInputRef.current.value = "";
       if (target === "wechat" && qrInputRef.current) qrInputRef.current.value = "";
     }
@@ -476,7 +479,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       setSettingsForm(res.settings);
       await loadAdminData();
       onCatalogUpdated();
-      showToast("ok", lang === "zh" ? "站点与联系方式设置已更新" : "Settings saved");
+      showToast(
+        "ok",
+        lang === "zh"
+          ? getActiveConfig()?.mode === "github"
+            ? "设置已提交到 GitHub，约 45-60 秒后同步到客户端（请届时刷新客户端页面）"
+            : "站点与联系方式设置已更新"
+          : "Settings saved",
+      );
     } catch (err) {
       showToast("err", err instanceof Error ? err.message : "Save failed");
     } finally {
@@ -974,10 +984,22 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                 <button
                   type="submit"
                   className="swift-btn swift-btn-primary"
-                  disabled={savingSettings}
+                  disabled={savingSettings || uploadingQrCount > 0}
                 >
                   <Save size={15} />
-                  <span>{savingSettings ? (lang === "zh" ? "保存中..." : "Saving...") : (lang === "zh" ? "保存设置" : "Save Settings")}</span>
+                  <span>
+                    {uploadingQrCount > 0
+                      ? lang === "zh"
+                        ? "二维码上传中..."
+                        : "Uploading QR..."
+                      : savingSettings
+                        ? lang === "zh"
+                          ? "保存中..."
+                          : "Saving..."
+                        : lang === "zh"
+                          ? "保存设置"
+                          : "Save Settings"}
+                  </span>
                 </button>
               </div>
 
@@ -1006,10 +1028,10 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   label={lang === "zh" ? "网站主图标 / Logo（支持预设或上传图片）" : "Site Logo / Icon"}
                   value={settingsForm.site_icon_url || settingsForm.site_icon}
                   onChange={(val) => {
-                    if (val.startsWith("/") || val.startsWith("http")) {
-                      setSettingsForm({ ...settingsForm, site_icon_url: val });
+                    if (val.startsWith("/") || val.startsWith("http") || val.startsWith("uploads/")) {
+                      setSettingsForm((prev) => (prev ? { ...prev, site_icon_url: val } : prev));
                     } else {
-                      setSettingsForm({ ...settingsForm, site_icon: val, site_icon_url: "" });
+                      setSettingsForm((prev) => (prev ? { ...prev, site_icon: val, site_icon_url: "" } : prev));
                     }
                   }}
                 />
