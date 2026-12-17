@@ -406,11 +406,27 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   };
 
   const handleDeleteCategory = async (cat: Category) => {
-    if (!window.confirm(lang === "zh" ? `确认删除品类「${cat.name_zh}」吗？` : `Delete "${cat.name_en}"?`)) {
+    const childIds = new Set(
+      (data?.categories ?? []).filter((c) => c.parent_id === cat.id).map((c) => c.id),
+    );
+    const affectedCount = (data?.products ?? []).filter(
+      (p) => p.category_id === cat.id || childIds.has(p.category_id),
+    ).length;
+
+    const confirmMsg =
+      affectedCount > 0
+        ? lang === "zh"
+          ? `品类「${cat.name_zh}」下目前还有 ${affectedCount} 件商品。\n\n点击「确定」将连同这些商品（及下属子分类）一并删除；如果想保留商品，请先点「取消」去「商品」栏修改它们的所属分类。`
+          : `Category "${cat.name_en}" still contains ${affectedCount} product(s). Delete the category and those products together?`
+        : lang === "zh"
+          ? `确认删除品类「${cat.name_zh}」吗？`
+          : `Delete "${cat.name_en}"?`;
+
+    if (!window.confirm(confirmMsg)) {
       return;
     }
     try {
-      await deleteAdminCategory(cat.id);
+      await deleteAdminCategory(cat.id, affectedCount > 0);
       await loadAdminData();
       onCatalogUpdated();
       showToast("ok", lang === "zh" ? "品类已删除" : "Category deleted");
@@ -679,7 +695,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
         <div
           style={{
             position: "fixed",
-            bottom: 24,
+            top: 76,
             right: 24,
             zIndex: 80,
             padding: "11px 16px",

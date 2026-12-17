@@ -109,18 +109,24 @@ export async function updateAdminCategory(
   return { category: updated };
 }
 
-export async function deleteAdminCategory(id: string): Promise<{ deleted: boolean }> {
+export async function deleteAdminCategory(
+  id: string,
+  cascadeProducts = false,
+): Promise<{ deleted: boolean }> {
   const catalog = await readCatalog();
   const childIds = new Set(catalog.categories.filter((c) => c.parent_id === id).map((c) => c.id));
   const hasProducts = catalog.products.some(
     (p) => p.category_id === id || childIds.has(p.category_id),
   );
-  if (hasProducts) {
-    throw new Error("Cannot delete category that still contains products.");
+  if (hasProducts && !cascadeProducts) {
+    throw new Error("该品类下仍有商品，无法直接删除。");
   }
   const nextCategories = catalog.categories.filter((c) => c.id !== id && c.parent_id !== id);
+  const nextProducts = cascadeProducts
+    ? catalog.products.filter((p) => p.category_id !== id && !childIds.has(p.category_id))
+    : catalog.products;
   await writeCatalog(
-    { ...catalog, categories: nextCategories },
+    { ...catalog, categories: nextCategories, products: nextProducts },
     `chore(qsystore-admin): delete category ${id}`,
   );
   return { deleted: true };
