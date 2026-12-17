@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" fill="none">
+  <rect width="840" height="540" rx="32" fill="#101216"/>
+  <circle cx="240" cy="180" r="190" fill="#0EA5E9" fill-opacity="0.16"/>
+  <circle cx="620" cy="360" r="210" fill="#10B981" fill-opacity="0.14"/>
+  <rect x="140" y="120" width="560" height="290" rx="28" fill="#181B22" stroke="#BBCCD7" stroke-opacity="0.25" stroke-width="2"/>
+  <rect x="180" y="165" width="220" height="200" rx="20" fill="#0EA5E9" fill-opacity="0.18"/>
+  <rect x="430" y="165" width="230" height="44" rx="12" fill="#D7E2EA" fill-opacity="0.18"/>
+  <rect x="430" y="230" width="180" height="22" rx="10" fill="#D7E2EA" fill-opacity="0.1"/>
+  <rect x="430" y="275" width="150" height="48" rx="24" fill="#007AFF"/>
+  <text x="56" y="482" fill="#BBCCD7" font-family="sans-serif" font-size="24" font-weight="700" letter-spacing="4">QSYSTORE · CATALOG UI</text>
+</svg>

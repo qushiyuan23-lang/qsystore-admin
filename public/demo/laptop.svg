@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="800" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5F7FA"/>
+      <stop offset="100%" stop-color="#E5E9F0"/>
+    </linearGradient>
+    <linearGradient id="screen" x1="160" y1="100" x2="640" y2="410" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="50%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1D4ED8"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="100" y1="430" x2="700" y2="465" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D1D5DB"/>
+      <stop offset="50%" stop-color="#F3F4F6"/>
+      <stop offset="100%" stop-color="#9CA3AF"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="600" rx="32" fill="url(#bg)"/>
+  <ellipse cx="400" cy="485" rx="280" ry="20" fill="#000" fill-opacity="0.08"/>
+  <rect x="165" y="105" width="470" height="315" rx="20" fill="#111827"/>
+  <rect x="180" y="120" width="440" height="285" rx="10" fill="url(#screen)"/>
+  <circle cx="400" cy="260" r="85" fill="#38BDF8" fill-opacity="0.18"/>
+  <circle cx="450" cy="230" r="55" fill="#818CF8" fill-opacity="0.22"/>
+  <rect x="105" y="420" width="590" height="26" rx="10" fill="url(#metal)"/>
+  <rect x="350" y="420" width="100" height="8" rx="4" fill="#9CA3AF"/>
+</svg>

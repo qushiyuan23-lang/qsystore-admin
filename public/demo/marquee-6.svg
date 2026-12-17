@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" fill="none">
+  <rect width="840" height="540" rx="32" fill="#121016"/>
+  <path d="M100 380 C220 140, 380 420, 520 180 C600 40, 700 260, 760 150" stroke="#F59E0B" stroke-width="18" stroke-linecap="round"/>
+  <path d="M100 420 C240 200, 380 460, 520 240 C620 90, 700 300, 760 200" stroke="#A855F7" stroke-width="12" stroke-linecap="round" stroke-opacity="0.7"/>
+  <text x="56" y="482" fill="#BBCCD7" font-family="sans-serif" font-size="24" font-weight="700" letter-spacing="4">LUMINA · SHADER LAB</text>
+</svg>

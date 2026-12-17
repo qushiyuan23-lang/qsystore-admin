@@ -1,0 +1,562 @@
+:root {
+  color-scheme: light dark;
+
+  /* Typography */
+  --font-sans: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text",
+    "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Helvetica Neue", Arial, sans-serif;
+
+  /* Semantic Light Palette (Apple HIG) */
+  --bg-grouped: #f5f5f7;
+  --bg-elevated: #ffffff;
+  --bg-secondary: #f2f2f7;
+  --bg-material: rgba(255, 255, 255, 0.78);
+  --bg-material-strong: rgba(255, 255, 255, 0.9);
+  --fill-secondary: rgba(120, 120, 128, 0.12);
+  --fill-tertiary: rgba(120, 120, 128, 0.08);
+  --fill-hover: rgba(120, 120, 128, 0.18);
+
+  --label-primary: #1d1d1f;
+  --label-secondary: #6e6e73;
+  --label-tertiary: #86868b;
+
+  --separator: rgba(60, 60, 67, 0.14);
+  --separator-opaque: #e5e5ea;
+
+  --tint: #007aff;
+  --tint-hover: #0066d6;
+  --tint-soft: rgba(0, 122, 255, 0.11);
+
+  --status-green: #248a3d;
+  --status-green-bg: rgba(52, 199, 89, 0.14);
+  --status-orange: #c93400;
+  --status-orange-bg: rgba(255, 149, 0, 0.16);
+  --status-blue: #0066cc;
+  --status-blue-bg: rgba(0, 122, 255, 0.14);
+  --status-purple: #8944ab;
+  --status-purple-bg: rgba(175, 82, 222, 0.14);
+  --status-gray: #636366;
+  --status-gray-bg: rgba(142, 142, 147, 0.16);
+
+  --notice-bg: rgba(255, 159, 10, 0.11);
+  --notice-border: rgba(255, 149, 0, 0.28);
+  --notice-text: #994d00;
+  --danger: #ff3b30;
+  --danger-bg: rgba(255, 59, 48, 0.12);
+
+  --shadow-card: 0 2px 10px rgba(0, 0, 0, 0.04), 0 1px 2px rgba(0, 0, 0, 0.03);
+  --shadow-card-hover: 0 14px 32px rgba(0, 0, 0, 0.09), 0 2px 6px rgba(0, 0, 0, 0.04);
+  --shadow-sheet: 0 24px 64px rgba(0, 0, 0, 0.22);
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --radius-card: 20px;
+  --radius-control: 12px;
+  --radius-pill: 999px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg-grouped: #000000;
+    --bg-elevated: #1c1c1e;
+    --bg-secondary: #2c2c2e;
+    --bg-material: rgba(28, 28, 30, 0.78);
+    --bg-material-strong: rgba(28, 28, 30, 0.92);
+    --fill-secondary: rgba(120, 120, 128, 0.24);
+    --fill-tertiary: rgba(120, 120, 128, 0.16);
+    --fill-hover: rgba(120, 120, 128, 0.34);
+
+    --label-primary: #f5f5f7;
+    --label-secondary: #a1a1a6;
+    --label-tertiary: #6e6e73;
+
+    --separator: rgba(84, 84, 88, 0.48);
+    --separator-opaque: #38383a;
+
+    --tint: #0a84ff;
+    --tint-hover: #409cff;
+    --tint-soft: rgba(10, 132, 255, 0.18);
+
+    --status-green: #30d158;
+    --status-green-bg: rgba(48, 209, 88, 0.18);
+    --status-orange: #ff9f0a;
+    --status-orange-bg: rgba(255, 159, 10, 0.2);
+    --status-blue: #409cff;
+    --status-blue-bg: rgba(10, 132, 255, 0.2);
+    --status-purple: #bf5af2;
+    --status-purple-bg: rgba(191, 90, 242, 0.2);
+    --status-gray: #98989d;
+    --status-gray-bg: rgba(142, 142, 147, 0.22);
+
+    --notice-bg: rgba(255, 159, 10, 0.14);
+    --notice-border: rgba(255, 159, 10, 0.34);
+    --notice-text: #ffd08a;
+    --danger: #ff453a;
+    --danger-bg: rgba(255, 69, 58, 0.18);
+
+    --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+    --shadow-card-hover: 0 16px 36px rgba(0, 0, 0, 0.55);
+    --shadow-sheet: 0 28px 72px rgba(0, 0, 0, 0.72);
+  }
+}
+
+:root[data-theme="dark"] {
+  --bg-grouped: #000000;
+  --bg-elevated: #1c1c1e;
+  --bg-secondary: #2c2c2e;
+  --bg-material: rgba(28, 28, 30, 0.78);
+  --bg-material-strong: rgba(28, 28, 30, 0.92);
+  --fill-secondary: rgba(120, 120, 128, 0.24);
+  --fill-tertiary: rgba(120, 120, 128, 0.16);
+  --fill-hover: rgba(120, 120, 128, 0.34);
+
+  --label-primary: #f5f5f7;
+  --label-secondary: #a1a1a6;
+  --label-tertiary: #6e6e73;
+
+  --separator: rgba(84, 84, 88, 0.48);
+  --separator-opaque: #38383a;
+
+  --tint: #0a84ff;
+  --tint-hover: #409cff;
+  --tint-soft: rgba(10, 132, 255, 0.18);
+
+  --status-green: #30d158;
+  --status-green-bg: rgba(48, 209, 88, 0.18);
+  --status-orange: #ff9f0a;
+  --status-orange-bg: rgba(255, 159, 10, 0.2);
+  --status-blue: #409cff;
+  --status-blue-bg: rgba(10, 132, 255, 0.2);
+  --status-purple: #bf5af2;
+  --status-purple-bg: rgba(191, 90, 242, 0.2);
+  --status-gray: #98989d;
+  --status-gray-bg: rgba(142, 142, 147, 0.22);
+
+  --notice-bg: rgba(255, 159, 10, 0.14);
+  --notice-border: rgba(255, 159, 10, 0.34);
+  --notice-text: #ffd08a;
+  --danger: #ff453a;
+  --danger-bg: rgba(255, 69, 58, 0.18);
+
+  --shadow-card: 0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-card-hover: 0 16px 36px rgba(0, 0, 0, 0.55);
+  --shadow-sheet: 0 28px 72px rgba(0, 0, 0, 0.72);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  background: var(--bg-grouped);
+  color: var(--label-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  min-height: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* SwiftUI Navigation Material Bar */
+.swift-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: var(--bg-material);
+  backdrop-filter: saturate(180%) blur(22px);
+  -webkit-backdrop-filter: saturate(180%) blur(22px);
+  border-bottom: 1px solid var(--separator);
+}
+
+.swift-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* SwiftUI Buttons */
+.swift-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-pill);
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: transform 0.2s var(--ease-spring), background-color 0.2s ease, opacity 0.2s ease;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.swift-btn:active {
+  transform: scale(0.96);
+}
+
+.swift-btn-primary {
+  background: var(--tint);
+  color: #ffffff;
+}
+
+.swift-btn-primary:hover {
+  background: var(--tint-hover);
+}
+
+.swift-btn-secondary {
+  background: var(--fill-secondary);
+  color: var(--label-primary);
+}
+
+.swift-btn-secondary:hover {
+  background: var(--fill-hover);
+}
+
+.swift-btn-tinted {
+  background: var(--tint-soft);
+  color: var(--tint);
+}
+
+.swift-btn-danger {
+  background: var(--danger-bg);
+  color: var(--danger);
+}
+
+.swift-btn-icon {
+  width: 36px;
+  padding: 0;
+}
+
+/* SwiftUI Pill Capsules */
+.swift-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--separator);
+  background: var(--bg-elevated);
+  color: var(--label-primary);
+  font-size: 13.5px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.22s var(--ease-spring);
+  white-space: nowrap;
+}
+
+.swift-pill:hover {
+  background: var(--fill-tertiary);
+}
+
+.swift-pill.active {
+  background: var(--tint);
+  border-color: var(--tint);
+  color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 122, 255, 0.25);
+}
+
+.swift-subpill {
+  height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+  background: var(--fill-tertiary);
+  border-color: transparent;
+}
+
+.swift-subpill.active {
+  background: var(--tint-soft);
+  color: var(--tint);
+  border-color: rgba(0, 122, 255, 0.28);
+  box-shadow: none;
+}
+
+/* Prominent No-Purchase Notice Banner */
+.swift-notice-banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 13px 18px;
+  border-radius: 16px;
+  background: var(--notice-bg);
+  border: 1px solid var(--notice-border);
+  color: var(--notice-text);
+  font-size: 14px;
+  line-height: 1.45;
+  font-weight: 500;
+}
+
+/* SwiftUI Input Controls */
+.swift-input,
+.swift-select,
+.swift-textarea {
+  width: 100%;
+  border: 1px solid var(--separator);
+  background: var(--bg-elevated);
+  color: var(--label-primary);
+  border-radius: var(--radius-control);
+  padding: 9px 12px;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.swift-input:focus,
+.swift-select:focus,
+.swift-textarea:focus {
+  border-color: var(--tint);
+  box-shadow: 0 0 0 3px var(--tint-soft);
+}
+
+.swift-search-wrap {
+  position: relative;
+  flex: 1 1 240px;
+}
+
+.swift-search-wrap .swift-input {
+  padding-left: 36px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-elevated);
+}
+
+/* Product Card (Apple Store / SwiftUI Card) */
+.product-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(268px, 1fr));
+  gap: 18px;
+}
+
+.swift-product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--bg-elevated);
+  border: 1px solid var(--separator);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  cursor: pointer;
+  transition: transform 0.32s var(--ease-spring), box-shadow 0.32s var(--ease-spring), border-color 0.2s ease;
+  text-align: left;
+  padding: 0;
+}
+
+.swift-product-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card-hover);
+  border-color: rgba(0, 122, 255, 0.3);
+}
+
+.swift-product-card:active {
+  transform: scale(0.985);
+}
+
+.product-media-box {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: var(--bg-secondary);
+  overflow: hidden;
+}
+
+.product-media-box img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s var(--ease-spring);
+}
+
+.swift-product-card:hover .product-media-box img {
+  transform: scale(1.03);
+}
+
+.status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  font-size: 11.5px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.status-in_stock {
+  background: var(--status-green-bg);
+  color: var(--status-green);
+}
+
+.status-hot {
+  background: var(--status-orange-bg);
+  color: var(--status-orange);
+}
+
+.status-new {
+  background: var(--status-blue-bg);
+  color: var(--status-blue);
+}
+
+.status-preorder {
+  background: var(--status-purple-bg);
+  color: var(--status-purple);
+}
+
+.status-out_of_stock {
+  background: var(--status-gray-bg);
+  color: var(--status-gray);
+}
+
+/* SwiftUI InsetGrouped List */
+.swift-list-group {
+  background: var(--bg-elevated);
+  border: 1px solid var(--separator);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.swift-list-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--separator);
+  font-size: 14px;
+}
+
+.swift-list-row:last-child {
+  border-bottom: none;
+}
+
+/* SwiftUI Sheet Modal */
+.swift-sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  background: rgba(0, 0, 0, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  animation: fadeIn 0.2s ease;
+}
+
+.swift-sheet {
+  width: 100%;
+  max-width: 820px;
+  max-height: 90vh;
+  background: var(--bg-elevated);
+  color: var(--label-primary);
+  font-family: var(--font-sans);
+  border: 1px solid var(--separator);
+  border-radius: 26px;
+  box-shadow: var(--shadow-sheet);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  animation: sheetRise 0.32s var(--ease-spring);
+}
+
+.swift-sheet-sm {
+  max-width: 460px;
+}
+
+.swift-sheet-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 16px 22px;
+  background: var(--bg-material);
+  backdrop-filter: saturate(180%) blur(18px);
+  border-bottom: 1px solid var(--separator);
+}
+
+.swift-sheet-body {
+  padding: 22px;
+  overflow-y: auto;
+}
+
+/* Segmented Control */
+.swift-segmented {
+  display: inline-flex;
+  padding: 3px;
+  border-radius: 10px;
+  background: var(--fill-secondary);
+  gap: 2px;
+}
+
+.swift-segmented button {
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--label-secondary);
+  cursor: pointer;
+  transition: all 0.2s var(--ease-spring);
+}
+
+.swift-segmented button.active {
+  background: var(--bg-elevated);
+  color: var(--label-primary);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes sheetRise {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@media (max-width: 640px) {
+  .swift-container {
+    padding: 0 14px;
+  }
+
+  .swift-notice-banner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .swift-sheet-backdrop {
+    align-items: flex-end;
+    padding: 0;
+  }
+
+  .swift-sheet {
+    max-height: 92vh;
+    border-bottom-left-radius: 0;
+    border-bottom-right-radius: 0;
+  }
+}

@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 320" fill="none">
+  <rect width="320" height="320" rx="28" fill="#FFFFFF"/>
+  <rect x="24" y="24" width="76" height="76" rx="14" stroke="#1D1D1F" stroke-width="14"/>
+  <rect x="46" y="46" width="32" height="32" rx="6" fill="#1D1D1F"/>
+  <rect x="220" y="24" width="76" height="76" rx="14" stroke="#1D1D1F" stroke-width="14"/>
+  <rect x="242" y="46" width="32" height="32" rx="6" fill="#1D1D1F"/>
+  <rect x="24" y="220" width="76" height="76" rx="14" stroke="#1D1D1F" stroke-width="14"/>
+  <rect x="46" y="242" width="32" height="32" rx="6" fill="#1D1D1F"/>
+  <rect x="130" y="34" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="168" y="34" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="130" y="72" width="22" height="22" rx="5" fill="#007AFF"/>
+  <rect x="168" y="72" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="34" y="130" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="72" y="130" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="130" y="130" width="60" height="60" rx="14" fill="#007AFF"/>
+  <text x="160" y="167" text-anchor="middle" fill="#FFFFFF" font-family="-apple-system, sans-serif" font-size="22" font-weight="700">QSY</text>
+  <rect x="226" y="130" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="264" y="130" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="226" y="168" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="264" y="168" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="130" y="226" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="168" y="226" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="226" y="226" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="264" y="226" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="130" y="264" width="22" height="22" rx="5" fill="#1D1D1F"/>
+  <rect x="168" y="264" width="22" height="22" rx="5" fill="#007AFF"/>
+  <rect x="226" y="264" width="60" height="22" rx="5" fill="#1D1D1F"/>
+</svg>

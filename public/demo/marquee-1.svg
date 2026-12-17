@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 540" fill="none">
+  <defs>
+    <radialGradient id="g1" cx="50%" cy="45%" r="60%">
+      <stop offset="0%" stop-color="#B600A8" stop-opacity="0.55"/>
+      <stop offset="55%" stop-color="#4C1D95" stop-opacity="0.25"/>
+      <stop offset="100%" stop-color="#0C0C0C"/>
+    </radialGradient>
+    <linearGradient id="ring" x1="200" y1="80" x2="640" y2="460" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#D7E2EA"/>
+      <stop offset="50%" stop-color="#B600A8"/>
+      <stop offset="100%" stop-color="#BE4C00"/>
+    </linearGradient>
+  </defs>
+  <rect width="840" height="540" rx="32" fill="#0F0F12"/>
+  <rect width="840" height="540" rx="32" fill="url(#g1)"/>
+  <circle cx="420" cy="270" r="150" stroke="url(#ring)" stroke-width="28"/>
+  <circle cx="420" cy="270" r="85" stroke="#BBCCD7" stroke-opacity="0.35" stroke-width="6"/>
+  <text x="56" y="482" fill="#D7E2EA" font-family="sans-serif" font-size="24" font-weight="700" letter-spacing="4">QSYSTORE · 3D ORBIT</text>
+</svg>
