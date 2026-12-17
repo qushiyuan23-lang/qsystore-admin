@@ -22,11 +22,11 @@ export interface SiteSettings {
   notice_zh: string;
   notice_en: string;
   currency_symbol: string;
+  contact_qq: string;
   contact_wechat: string;
-  contact_phone: string;
-  contact_email: string;
   contact_note_zh: string;
   contact_note_en: string;
+  contact_qq_qr_url: string;
   contact_qr_url: string;
   updated_at: string;
 }

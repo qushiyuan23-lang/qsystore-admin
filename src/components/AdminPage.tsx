@@ -117,6 +117,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
   // Settings Form State
   const [settingsForm, setSettingsForm] = useState<SiteSettings | null>(null);
   const [savingSettings, setSavingSettings] = useState(false);
+  const qqQrInputRef = useRef<HTMLInputElement | null>(null);
   const qrInputRef = useRef<HTMLInputElement | null>(null);
   const productImgInputRef = useRef<HTMLInputElement | null>(null);
   const [uploadingImages, setUploadingImages] = useState(false);
@@ -442,18 +443,27 @@ export const AdminPage: React.FC<AdminPageProps> = ({
     }
   };
 
-  const handleUploadQr = async (e: React.ChangeEvent<HTMLInputElement>) => {
+  const handleUploadQr = async (
+    target: "qq" | "wechat",
+    e: React.ChangeEvent<HTMLInputElement>,
+  ) => {
     const file = e.target.files?.[0];
     if (!file || !settingsForm) return;
     try {
       const { uploadAdminImage } = await import("../lib/api");
       const { url } = await uploadAdminImage(file);
-      setSettingsForm({ ...settingsForm, contact_qr_url: url });
-      showToast("ok", lang === "zh" ? "二维码已上传，请点击保存设置" : "QR uploaded, click Save");
+      if (target === "qq") {
+        setSettingsForm({ ...settingsForm, contact_qq_qr_url: url });
+        showToast("ok", lang === "zh" ? "QQ 二维码已上传，请点击保存设置" : "QQ QR uploaded, click Save");
+      } else {
+        setSettingsForm({ ...settingsForm, contact_qr_url: url });
+        showToast("ok", lang === "zh" ? "微信二维码已上传，请点击保存设置" : "WeChat QR uploaded, click Save");
+      }
     } catch (err) {
       showToast("err", err instanceof Error ? err.message : "Upload failed");
     } finally {
-      if (qrInputRef.current) qrInputRef.current.value = "";
+      if (target === "qq" && qqQrInputRef.current) qqQrInputRef.current.value = "";
+      if (target === "wechat" && qrInputRef.current) qrInputRef.current.value = "";
     }
   };
 
@@ -1059,32 +1069,26 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
               <div className="swift-list-group" style={{ padding: 20, display: "flex", flexDirection: "column", gap: 14 }}>
                 <h3 style={{ margin: 0, fontSize: 16, fontWeight: 600 }}>
-                  {lang === "zh" ? "私人联系方式" : "Private Contact Details"}
+                  {lang === "zh" ? "私人联系方式（QQ 第一位，微信第二位）" : "Private Contact Details"}
                 </h3>
 
-                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))", gap: 12 }}>
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: 12 }}>
                   <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13 }}>
-                    <span style={{ color: "var(--label-secondary)" }}>微信号 / WeChat</span>
+                    <span style={{ color: "var(--label-secondary)" }}>1. QQ 号</span>
                     <input
                       className="swift-input"
+                      placeholder="请输入 QQ 号"
+                      value={settingsForm.contact_qq}
+                      onChange={(e) => setSettingsForm({ ...settingsForm, contact_qq: e.target.value })}
+                    />
+                  </label>
+                  <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13 }}>
+                    <span style={{ color: "var(--label-secondary)" }}>2. 微信号 / WeChat</span>
+                    <input
+                      className="swift-input"
+                      placeholder="请输入微信号"
                       value={settingsForm.contact_wechat}
                       onChange={(e) => setSettingsForm({ ...settingsForm, contact_wechat: e.target.value })}
-                    />
-                  </label>
-                  <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13 }}>
-                    <span style={{ color: "var(--label-secondary)" }}>电话 / Phone</span>
-                    <input
-                      className="swift-input"
-                      value={settingsForm.contact_phone}
-                      onChange={(e) => setSettingsForm({ ...settingsForm, contact_phone: e.target.value })}
-                    />
-                  </label>
-                  <label style={{ display: "flex", flexDirection: "column", gap: 6, fontSize: 13 }}>
-                    <span style={{ color: "var(--label-secondary)" }}>邮箱 / Email</span>
-                    <input
-                      className="swift-input"
-                      value={settingsForm.contact_email}
-                      onChange={(e) => setSettingsForm({ ...settingsForm, contact_email: e.target.value })}
                     />
                   </label>
                 </div>
@@ -1108,47 +1112,154 @@ export const AdminPage: React.FC<AdminPageProps> = ({
                   </label>
                 </div>
 
-                <div style={{ display: "flex", alignItems: "center", gap: 14, flexWrap: "wrap" }}>
-                  {settingsForm.contact_qr_url && (
-                    <img
-                      src={resolveAdminImageUrl(settingsForm.contact_qr_url)}
-                      alt="QR"
-                      style={{
-                        width: 72,
-                        height: 72,
-                        objectFit: "contain",
-                        borderRadius: 12,
-                        border: "1px solid var(--separator)",
-                        background: "#ffffff",
-                        padding: 4,
-                      }}
-                    />
-                  )}
-                  <div style={{ flex: 1, minWidth: 200, display: "flex", flexDirection: "column", gap: 6 }}>
-                    <span style={{ fontSize: 13, color: "var(--label-secondary)" }}>
-                      {lang === "zh" ? "联系二维码图片 URL" : "Contact QR Code URL"}
-                    </span>
-                    <div style={{ display: "flex", gap: 8 }}>
-                      <input
-                        className="swift-input"
-                        value={settingsForm.contact_qr_url}
-                        onChange={(e) => setSettingsForm({ ...settingsForm, contact_qr_url: e.target.value })}
+                <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: 16 }}>
+                  {/* 1. QQ QR Code */}
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                      padding: 12,
+                      borderRadius: 14,
+                      background: "var(--fill-tertiary)",
+                    }}
+                  >
+                    {settingsForm.contact_qq_qr_url ? (
+                      <img
+                        src={resolveAdminImageUrl(settingsForm.contact_qq_qr_url)}
+                        alt="QQ QR"
+                        style={{
+                          width: 68,
+                          height: 68,
+                          objectFit: "contain",
+                          borderRadius: 10,
+                          border: "1px solid var(--separator)",
+                          background: "#ffffff",
+                          padding: 4,
+                          flexShrink: 0,
+                        }}
                       />
-                      <button
-                        type="button"
-                        className="swift-btn swift-btn-secondary"
-                        onClick={() => qrInputRef.current?.click()}
+                    ) : (
+                      <div
+                        style={{
+                          width: 68,
+                          height: 68,
+                          borderRadius: 10,
+                          border: "1px dashed var(--separator)",
+                          display: "grid",
+                          placeItems: "center",
+                          fontSize: 11,
+                          color: "var(--label-tertiary)",
+                          flexShrink: 0,
+                        }}
                       >
-                        <Upload size={14} />
-                        <span>{lang === "zh" ? "上传" : "Upload"}</span>
-                      </button>
-                      <input
-                        ref={qrInputRef}
-                        type="file"
-                        accept="image/*"
-                        style={{ display: "none" }}
-                        onChange={handleUploadQr}
+                        QQ 二维码
+                      </div>
+                    )}
+                    <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
+                      <span style={{ fontSize: 13, fontWeight: 500, color: "var(--label-secondary)" }}>
+                        {lang === "zh" ? "1. QQ 联系二维码" : "1. QQ QR Code"}
+                      </span>
+                      <div style={{ display: "flex", gap: 6 }}>
+                        <input
+                          className="swift-input"
+                          placeholder="上传或填写图片路径"
+                          value={settingsForm.contact_qq_qr_url}
+                          onChange={(e) =>
+                            setSettingsForm({ ...settingsForm, contact_qq_qr_url: e.target.value })
+                          }
+                        />
+                        <button
+                          type="button"
+                          className="swift-btn swift-btn-secondary"
+                          onClick={() => qqQrInputRef.current?.click()}
+                        >
+                          <Upload size={14} />
+                          <span>{lang === "zh" ? "上传" : "Upload"}</span>
+                        </button>
+                        <input
+                          ref={qqQrInputRef}
+                          type="file"
+                          accept="image/*"
+                          style={{ display: "none" }}
+                          onChange={(e) => void handleUploadQr("qq", e)}
+                        />
+                      </div>
+                    </div>
+                  </div>
+
+                  {/* 2. WeChat QR Code */}
+                  <div
+                    style={{
+                      display: "flex",
+                      alignItems: "center",
+                      gap: 12,
+                      padding: 12,
+                      borderRadius: 14,
+                      background: "var(--fill-tertiary)",
+                    }}
+                  >
+                    {settingsForm.contact_qr_url ? (
+                      <img
+                        src={resolveAdminImageUrl(settingsForm.contact_qr_url)}
+                        alt="WeChat QR"
+                        style={{
+                          width: 68,
+                          height: 68,
+                          objectFit: "contain",
+                          borderRadius: 10,
+                          border: "1px solid var(--separator)",
+                          background: "#ffffff",
+                          padding: 4,
+                          flexShrink: 0,
+                        }}
                       />
+                    ) : (
+                      <div
+                        style={{
+                          width: 68,
+                          height: 68,
+                          borderRadius: 10,
+                          border: "1px dashed var(--separator)",
+                          display: "grid",
+                          placeItems: "center",
+                          fontSize: 11,
+                          color: "var(--label-tertiary)",
+                          flexShrink: 0,
+                        }}
+                      >
+                        微信二维码
+                      </div>
+                    )}
+                    <div style={{ flex: 1, minWidth: 0, display: "flex", flexDirection: "column", gap: 6 }}>
+                      <span style={{ fontSize: 13, fontWeight: 500, color: "var(--label-secondary)" }}>
+                        {lang === "zh" ? "2. 微信联系二维码" : "2. WeChat QR Code"}
+                      </span>
+                      <div style={{ display: "flex", gap: 6 }}>
+                        <input
+                          className="swift-input"
+                          placeholder="上传或填写图片路径"
+                          value={settingsForm.contact_qr_url}
+                          onChange={(e) =>
+                            setSettingsForm({ ...settingsForm, contact_qr_url: e.target.value })
+                          }
+                        />
+                        <button
+                          type="button"
+                          className="swift-btn swift-btn-secondary"
+                          onClick={() => qrInputRef.current?.click()}
+                        >
+                          <Upload size={14} />
+                          <span>{lang === "zh" ? "上传" : "Upload"}</span>
+                        </button>
+                        <input
+                          ref={qrInputRef}
+                          type="file"
+                          accept="image/*"
+                          style={{ display: "none" }}
+                          onChange={(e) => void handleUploadQr("wechat", e)}
+                        />
+                      </div>
                     </div>
                   </div>
                 </div>

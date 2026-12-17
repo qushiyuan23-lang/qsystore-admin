@@ -161,11 +161,11 @@ async function loadSeedFallback(): Promise<CatalogPayload> {
       notice_en:
         "Important Notice: Showcase & pricing only. Online purchasing and payment are NOT available. Please contact us privately to purchase.",
       currency_symbol: "¥",
+      contact_qq: "",
       contact_wechat: "qsystore_service",
-      contact_phone: "+86 138-0000-0000",
-      contact_email: "contact@qsystore.example",
-      contact_note_zh: "工作时间 09:30 - 22:00，添加微信或致电时请备注商品名称。",
+      contact_note_zh: "工作时间 09:30 - 22:00，添加 QQ 或微信时请备注商品名称。",
       contact_note_en: "Available 09:30 - 22:00 (UTC+8). Mention the product name when messaging.",
+      contact_qq_qr_url: "",
       contact_qr_url: "demo/contact-qr.svg",
       updated_at: now,
     },
@@ -203,6 +203,19 @@ export async function verifyGitHubRepoAccess(
   return { owner, repo, branch: cleanBranch };
 }
 
+function normalizeLoadedCatalog(raw: CatalogPayload): CatalogPayload {
+  return {
+    ...raw,
+    settings: {
+      ...raw.settings,
+      contact_qq: raw.settings.contact_qq ?? "",
+      contact_wechat: raw.settings.contact_wechat ?? "",
+      contact_qq_qr_url: raw.settings.contact_qq_qr_url ?? "",
+      contact_qr_url: raw.settings.contact_qr_url ?? "",
+    },
+  };
+}
+
 export async function readCatalog(): Promise<CatalogPayload> {
   const cfg = getActiveConfig();
   if (!cfg) throw new Error("Not authenticated");
@@ -210,11 +223,11 @@ export async function readCatalog(): Promise<CatalogPayload> {
   if (cfg.mode === "demo") {
     try {
       const raw = window.localStorage.getItem(DEMO_CATALOG_KEY);
-      if (raw) return JSON.parse(raw) as CatalogPayload;
+      if (raw) return normalizeLoadedCatalog(JSON.parse(raw) as CatalogPayload);
     } catch {
       // ignore
     }
-    const seed = await loadSeedFallback();
+    const seed = normalizeLoadedCatalog(await loadSeedFallback());
     window.localStorage.setItem(DEMO_CATALOG_KEY, JSON.stringify(seed));
     return seed;
   }
@@ -225,11 +238,11 @@ export async function readCatalog(): Promise<CatalogPayload> {
       `/repos/${cfg.owner}/${cfg.repo}/contents/${CATALOG_PATH}?ref=${encodeURIComponent(cfg.branch)}`,
     );
     cachedCatalogSha = fileRes.sha;
-    return JSON.parse(decodeBase64Utf8(fileRes.content)) as CatalogPayload;
+    return normalizeLoadedCatalog(JSON.parse(decodeBase64Utf8(fileRes.content)) as CatalogPayload);
   } catch (err) {
     if (err instanceof Error && err.message.includes("404")) {
       cachedCatalogSha = null;
-      return loadSeedFallback();
+      return normalizeLoadedCatalog(await loadSeedFallback());
     }
     throw err;
   }
@@ -451,7 +464,7 @@ export function mergeSettings(
   patch: Partial<SiteSettings>,
 ): SiteSettings {
   return {
-    ...current,
+    id: current.id,
     site_name_zh: String(patch.site_name_zh ?? current.site_name_zh).trim() || current.site_name_zh,
     site_name_en: String(patch.site_name_en ?? current.site_name_en).trim() || current.site_name_en,
     site_icon: String(patch.site_icon ?? current.site_icon).trim() || "sparkles",
@@ -462,12 +475,12 @@ export function mergeSettings(
     notice_en: String(patch.notice_en ?? current.notice_en).trim() || current.notice_en,
     currency_symbol:
       String(patch.currency_symbol ?? current.currency_symbol).trim() || current.currency_symbol,
-    contact_wechat: String(patch.contact_wechat ?? current.contact_wechat).trim(),
-    contact_phone: String(patch.contact_phone ?? current.contact_phone).trim(),
-    contact_email: String(patch.contact_email ?? current.contact_email).trim(),
+    contact_qq: String(patch.contact_qq ?? current.contact_qq ?? "").trim(),
+    contact_wechat: String(patch.contact_wechat ?? current.contact_wechat ?? "").trim(),
     contact_note_zh: String(patch.contact_note_zh ?? current.contact_note_zh).trim(),
     contact_note_en: String(patch.contact_note_en ?? current.contact_note_en).trim(),
-    contact_qr_url: String(patch.contact_qr_url ?? current.contact_qr_url).trim(),
+    contact_qq_qr_url: String(patch.contact_qq_qr_url ?? current.contact_qq_qr_url ?? "").trim(),
+    contact_qr_url: String(patch.contact_qr_url ?? current.contact_qr_url ?? "").trim(),
     updated_at: new Date().toISOString(),
   };
 }
