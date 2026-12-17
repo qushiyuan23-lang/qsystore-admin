@@ -129,7 +129,7 @@ export const AdminPage: React.FC<AdminPageProps> = ({
 
   const showToast = (type: "ok" | "err", text: string) => {
     setToast({ type, text });
-    window.setTimeout(() => setToast(null), 3000);
+    window.setTimeout(() => setToast(null), type === "err" ? 6000 : 4000);
   };
 
   const loadAdminData = async () => {
@@ -321,7 +321,14 @@ export const AdminPage: React.FC<AdminPageProps> = ({
       setProductDraft(null);
       await loadAdminData();
       onCatalogUpdated();
-      showToast("ok", lang === "zh" ? "商品已保存" : "Product saved");
+      showToast(
+        "ok",
+        lang === "zh"
+          ? getActiveConfig()?.mode === "github"
+            ? "商品已提交到 GitHub，约 45 秒后自动同步到客户端"
+            : "商品已保存"
+          : "Product saved",
+      );
     } catch (err) {
       showToast("err", err instanceof Error ? err.message : "Save failed");
     } finally {

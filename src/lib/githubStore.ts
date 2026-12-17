@@ -123,6 +123,7 @@ async function githubFetch<T>(
   init?: RequestInit,
 ): Promise<T> {
   const res = await fetch(`https://api.github.com${path}`, {
+    cache: "no-store",
     ...init,
     headers: {
       Accept: "application/vnd.github+json",
@@ -134,7 +135,7 @@ async function githubFetch<T>(
   const data = (await res.json().catch(() => ({}))) as Record<string, unknown>;
   if (!res.ok) {
     const msg = typeof data.message === "string" ? data.message : `GitHub API error (${res.status})`;
-    throw new Error(msg);
+    throw new Error(`${msg} [${res.status}]`);
   }
   return data as T;
 }
@@ -246,35 +247,51 @@ export async function writeCatalog(
     return nextCatalog;
   }
 
-  // Ensure latest SHA if not yet fetched
-  if (!cachedCatalogSha) {
+  const fetchLatestSha = async (): Promise<string | null> => {
     try {
       const existing = await githubFetch<{ sha: string }>(
         cfg,
         `/repos/${cfg.owner}/${cfg.repo}/contents/${CATALOG_PATH}?ref=${encodeURIComponent(cfg.branch)}`,
       );
-      cachedCatalogSha = existing.sha;
+      return existing.sha;
     } catch {
-      cachedCatalogSha = null;
+      return null;
     }
+  };
+
+  if (!cachedCatalogSha) {
+    cachedCatalogSha = await fetchLatestSha();
   }
 
   const content = encodeBase64Utf8(JSON.stringify(nextCatalog, null, 2) + "\n");
-  const putRes = await githubFetch<{ content: { sha: string } }>(
-    cfg,
-    `/repos/${cfg.owner}/${cfg.repo}/contents/${CATALOG_PATH}`,
-    {
-      method: "PUT",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        message: commitMessage,
-        content,
-        branch: cfg.branch,
-        ...(cachedCatalogSha ? { sha: cachedCatalogSha } : {}),
-      }),
-    },
-  );
-  cachedCatalogSha = putRes.content.sha;
+  const doPut = (sha: string | null) =>
+    githubFetch<{ content: { sha: string } }>(
+      cfg,
+      `/repos/${cfg.owner}/${cfg.repo}/contents/${CATALOG_PATH}`,
+      {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          message: commitMessage,
+          content,
+          branch: cfg.branch,
+          ...(sha ? { sha } : {}),
+        }),
+      },
+    );
+
+  try {
+    const putRes = await doPut(cachedCatalogSha);
+    cachedCatalogSha = putRes.content.sha;
+  } catch (err) {
+    if (err instanceof Error && err.message.includes("[409]")) {
+      const freshSha = await fetchLatestSha();
+      const retryRes = await doPut(freshSha);
+      cachedCatalogSha = retryRes.content.sha;
+    } else {
+      throw err;
+    }
+  }
   return nextCatalog;
 }
 
